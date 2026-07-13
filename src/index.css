@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* Dark mode driven by a `.dark` class on <html> (toggled in the UI store). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ *
+ * Design tokens — light theme (default)
+ * ------------------------------------------------------------------ */
+:root {
+  --bg: #f5f6f9;
+  --surface: #ffffff;
+  --surface-2: #f2f4f8;
+  --surface-hover: #f7f8fb;
+  --border: #e6e9f0;
+  --border-strong: #d4d9e4;
+
+  --text: #0f1729;
+  --text-muted: #5b6577;
+  --text-subtle: #9aa3b2;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-contrast: #ffffff;
+  --primary-soft: #eef1fe;
+
+  --success: #059669;
+  --success-soft: #e7f6ef;
+  --danger: #e11d48;
+  --danger-soft: #fce8ec;
+  --warning: #d97706;
+  --warning-soft: #fbf0dd;
+  --info: #0891b2;
+  --info-soft: #e2f5f9;
+
+  --ring: rgba(79, 70, 229, 0.35);
+  --shadow-color: 220 40% 20%;
+}
+
+/* ------------------------------------------------------------------ *
+ * Design tokens — dark theme
+ * ------------------------------------------------------------------ */
+.dark {
+  --bg: #0a0e17;
+  --surface: #121826;
+  --surface-2: #1a2130;
+  --surface-hover: #1c2434;
+  --border: #232c3d;
+  --border-strong: #2f3a4f;
+
+  --text: #eef1f6;
+  --text-muted: #97a1b2;
+  --text-subtle: #667083;
+
+  --primary: #6366f1;
+  --primary-hover: #7c7ff4;
+  --primary-contrast: #ffffff;
+  --primary-soft: #1c2038;
+
+  --success: #34d399;
+  --success-soft: #10251f;
+  --danger: #fb7185;
+  --danger-soft: #2a1620;
+  --warning: #fbbf24;
+  --warning-soft: #2a2113;
+  --info: #22d3ee;
+  --info-soft: #0e2530;
+
+  --ring: rgba(99, 102, 241, 0.45);
+  --shadow-color: 220 60% 3%;
+}
+
+/* ------------------------------------------------------------------ *
+ * Expose tokens to Tailwind utilities (bg-surface, text-muted, …)
+ * ------------------------------------------------------------------ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-primary-soft: var(--primary-soft);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --radius-xl: 0.9rem;
+  --radius-2xl: 1.1rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle scrollbar that respects the theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+}
+
+/* Number inputs: hide spinners for a cleaner look */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
